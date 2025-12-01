@@ -1,13 +1,20 @@
 const path = require("path");
 const pact = require("@pact-foundation/pact-cli");
 
-const brokerBaseUrl =
-  process.env.PACT_BROKER_BASE_URL || "http://localhost:9292";
+const brokerBaseUrl = process.env.PACT_BROKER_BASE_URL;
+const brokerToken   = process.env.PACT_BROKER_TOKEN;
+
+
+if (!brokerBaseUrl || !brokerToken) {
+  console.error("PACT_BROKER_BASE_URL and PACT_BROKER_TOKEN must be set");
+  process.exit(1);
+}
 
 const opts = {
   pactFilesOrDirs: [path.resolve(__dirname, "../pacts")],
   pactBroker: brokerBaseUrl,
-  // no token, no basic auth here -> local broker is open
+    pactBroker: brokerBaseUrl,
+    pactBrokerToken: brokerToken,
   consumerVersion:
     process.env.GIT_COMMIT || "1.0.0-consumer-local-demo",
 };

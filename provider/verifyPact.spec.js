@@ -17,13 +17,18 @@ describe("Pact verification for HelloApi", () => {
   it("validates the expectations of HelloWebApp from broker", () => {
     const brokerBaseUrl =
       process.env.PACT_BROKER_BASE_URL || "http://localhost:9292";
-
+    const brokerBaseUrl = process.env.PACT_BROKER_BASE_URL;
+    const brokerToken   = process.env.PACT_BROKER_TOKEN;
+      if (!brokerBaseUrl || !brokerToken) {
+          throw new Error("PACT_BROKER_BASE_URL and PACT_BROKER_TOKEN must be set");
+        }
     const opts = {
       provider: "HelloApi",
-      providerBaseUrl: `http://localhost:${port}`,
-
-      // where to get contracts
+      //providerBaseUrl: `http://localhost:${port}`,
+       //pactBrokerUrl: brokerBaseUrl,
       pactBrokerUrl: brokerBaseUrl,
+      pactBrokerToken: brokerToken,
+
 
       // verify latest versions of all consumers for this provider
       consumerVersionSelectors: [{ latest: true }],
