@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  pact-broker:
+    image: pactfoundation/pact-broker:latest
+    container_name: pact-broker
+    ports:
+      - "9292:9292"
+    environment:
+      # Simple local setup using sqlite (non-production)
+      PACT_BROKER_DATABASE_ADAPTER: "sqlite"
+      PACT_BROKER_DATABASE_NAME: "/tmp/pact_broker.sqlite3"
+      PACT_BROKER_LOG_LEVEL: "INFO"
+      PACT_BROKER_PORT: "9292"
+    # For persistence, you could mount /tmp, but for demo it's OK ephemeral
+
+# If you want Postgres instead, you’d add a postgres service and switch env vars.

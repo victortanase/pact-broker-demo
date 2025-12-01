@@ -1,0 +1,43 @@
+{
+  "consumer": {
+    "name": "HelloWebApp"
+  },
+  "interactions": [
+    {
+      "description": "a GET request to /hello",
+      "providerState": "hello endpoint is available",
+      "request": {
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer dummy-token"
+        },
+        "method": "GET",
+        "path": "/hello"
+      },
+      "response": {
+        "body": {
+          "message": "Hello from provider"
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "12.5.2"
+    },
+    "pactRust": {
+      "ffi": "0.4.20",
+      "models": "1.2.0"
+    },
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  },
+  "provider": {
+    "name": "HelloApi"
+  }
+}
